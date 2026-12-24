@@ -1,0 +1,5 @@
+/vendor/
+/.idea/
+/test/lint/node_modules/
+/test/js/node_modules/
+/test/js/test-results/

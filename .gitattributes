@@ -1,0 +1,12 @@
+# Left out of the archives that users install
+/.git* export-ignore
+/.github export-ignore
+/test export-ignore
+/*.sh export-ignore
+/composer.json export-ignore
+/composer.lock export-ignore
+/phpcs.xml export-ignore
+/phpstan.neon export-ignore
+/phpunit.xml export-ignore
+/rector.php export-ignore
+/.php-cs-fixer.dist.php export-ignore

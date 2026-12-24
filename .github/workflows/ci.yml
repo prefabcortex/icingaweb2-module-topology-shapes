@@ -1,0 +1,53 @@
+# Runs the same scripts as locally, see README.md. Each runs its tool in Docker.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Weekly, so the audit finds new advisories without a push
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: ${{ matrix.check }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { check: phpstan, run: ./phpstan.sh --no-progress, vendor: true, icinga: true }
+          - { check: rector, run: ./rector.sh, vendor: true, icinga: true }
+          - { check: phpunit, run: ./phpunit.sh, vendor: true, icinga: true }
+          - { check: phpcs, run: ./phpcs.sh, vendor: true }
+          - { check: csfixer, run: ./csfixer.sh, vendor: true }
+          # Composer only warns about a class outside its PSR-4 path, --strict-psr fails
+          - { check: autoload, run: ./composer.sh dump-autoload --optimize --strict-psr --strict-ambiguous --dry-run, vendor: true }
+          - { check: audit, run: ./composer.sh audit --locked }
+          - { check: translations, run: ./translation.sh --check }
+          # The types of the interface for extensions are in the Topology module
+          - { check: lint, run: ./lint.sh, icinga: true }
+          # On the test page of the Topology module
+          - { check: frontend, run: ./frontend.sh, icinga: true }
+    defaults:
+      run:
+        working-directory: icingaweb2-module-topology-shapes
+    steps:
+      # The scripts expect the Icinga code next to the module
+      - uses: actions/checkout@v7
+        with:
+          path: icingaweb2-module-topology-shapes
+      - if: matrix.icinga
+        run: .github/icinga.sh
+      - if: matrix.vendor
+        run: ./composer.sh install --no-progress
+      - run: ${{ matrix.run }}

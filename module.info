@@ -1,0 +1,8 @@
+Module: topologyshapes
+Version: 1.0.0
+Requires:
+  Libraries: icinga-php-library (>=1.2.0)
+  Modules: topology (>=1.0.0)
+Description: Topology Shapes
+  Shapes of network devices for the plans of the topology module: router,
+  switch, firewall, rack, load balancer, storage, access point and more.

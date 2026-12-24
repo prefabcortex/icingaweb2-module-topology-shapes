@@ -1,0 +1,39 @@
+{
+    "name": "prefabcortex/icingaweb2-module-topology-shapes",
+    "description": "Icinga Web module: Shapes of network devices for the plans of the topology module",
+    "type": "icingaweb2-module",
+    "license": "GPL-3.0-or-later",
+    "authors": [
+        {
+            "name": "Dominic Blaß",
+            "homepage": "https://www.prefabcortex.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^2.3",
+        "phpstan/phpstan-deprecation-rules": "^2.0",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "squizlabs/php_codesniffer": "^4.0",
+        "rector/rector": "^2.9",
+        "slevomat/coding-standard": "^8.32",
+        "phpunit/phpunit": "^11",
+        "friendsofphp/php-cs-fixer": "^3.95"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Icinga\\Module\\Topologyshapes\\": "library/Topologyshapes/",
+            "Icinga\\Module\\Topologyshapes\\Tests\\": "test/php/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.2"
+        },
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}

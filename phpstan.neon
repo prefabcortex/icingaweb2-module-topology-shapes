@@ -1,0 +1,36 @@
+includes:
+    - phar://phpstan.phar/conf/bleedingEdge.neon
+    - vendor/phpstan/phpstan-strict-rules/rules.neon
+    - vendor/phpstan/phpstan-deprecation-rules/rules.neon
+
+parameters:
+    level: 10
+
+    checkFunctionNameCase: true
+    checkInternalClassCaseSensitivity: true
+    treatPhpDocTypesAsCertain: false
+
+    checkUninitializedProperties: true
+    checkTooWideReturnTypesInProtectedAndPublicMethods: true
+    checkMissingCallableSignature: true
+    reportAnyTypeWideningInVarTag: true
+    checkBenevolentUnionTypes: true
+
+    paths:
+        - library
+        - test/php
+
+    # Only scanned to know their classes, not analysed.
+    # phpstan.sh mounts the parent folder as /src, the ipl symlinks in icinga-php-library point to /src/ipl-*.
+    scanDirectories:
+        - ../icingaweb2/library
+        - ../icinga-php-library/vendor
+        - ../icinga-php-thirdparty/vendor
+        - ../icingadb-web/library
+        - ../icingaweb2-module-topology/library
+
+    # Same as in icingadb-web: the properties of these classes are magic
+    universalObjectCratesClasses:
+        - ipl\Orm\Model
+        - Icinga\Web\View
+        - Icinga\Data\ConfigObject
